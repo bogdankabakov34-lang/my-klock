@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeSpace – настоящая соцсеть</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Панель авторизации -->
+        <div id="authPanel" class="auth-container">
+            <div class="card auth-card">
+                <h2>VibeSpace</h2>
+                <div class="tabs">
+                    <button id="loginTab" class="tab active">Вход</button>
+                    <button id="registerTab" class="tab">Регистрация</button>
+                </div>
+                <form id="loginForm">
+                    <input type="text" id="loginUsername" placeholder="Логин или Email" required>
+                    <input type="password" id="loginPassword" placeholder="Пароль" required>
+                    <button type="submit">Войти</button>
+                    <div class="error-message" id="loginError"></div>
+                </form>
+                <form id="registerForm" style="display:none;">
+                    <input type="text" id="regFullname" placeholder="Полное имя" required>
+                    <input type="text" id="regUsername" placeholder="Логин (уникальный)" required>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                    <input type="password" id="regPassword" placeholder="Пароль" required>
+                    <button type="submit">Зарегистрироваться</button>
+                    <div class="error-message" id="regError"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Основной интерфейс (скрыт до авторизации) -->
+        <div id="mainApp" style="display:none;">
+            <div class="app-header">
+                <div class="logo">VibeSpace</div>
+                <div class="user-info">
+                    <span id="userFullname"></span>
+                    <img id="userAvatarSmall" class="avatar-small">
+                    <button id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+                </div>
+            </div>
+            <div class="container">
+                <aside class="sidebar">
+                    <div class="card profile-sidebar">
+                        <img id="profileAvatar" class="avatar-lg">
+                        <h3 id="profileName"></h3>
+                        <p>@<span id="profileUsername"></span></p>
+                        <div class="stats">
+                            <div><strong id="postsCount">0</strong> постов</div>
+                            <div><strong id="followersCount">0</strong> подписчиков</div>
+                            <div><strong id="followingCount">0</strong> подписок</div>
+                        </div>
+                    </div>
+                    <div class="card" style="margin-top: 20px;">
+                        <h4><i class="fas fa-search"></i> Найти друзей</h4>
+                        <input type="text" id="searchUser" placeholder="Введите имя или логин" class="search-input">
+                        <div id="searchResults" class="search-results"></div>
+                    </div>
+                </aside>
+                <main class="feed">
+                    <div class="card create-post">
+                        <textarea id="postContent" placeholder="Что нового? Поделись мыслями..." rows="2"></textarea>
+                        <button id="publishPostBtn" class="btn-primary"><i class="fas fa-paper-plane"></i> Опубликовать</button>
+                    </div>
+                    <div id="postsList"></div>
+                </main>
+                <aside class="right-sidebar">
+                    <div class="card">
+                        <h4><i class="fas fa-fire"></i> Активность</h4>
+                        <p>Здесь будут популярные посты (в разработке)</p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
